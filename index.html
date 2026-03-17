@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rita Chioma Iheadiri — Founder, Builder, Developer</title>
+  <meta name="description" content="Rita Chioma Iheadiri is a self-taught developer and founder of MegaWritha Limited. Builder of Writha, Wriva and Whelm." />
+  <meta property="og:title" content="Rita Chioma Iheadiri" />
+  <meta property="og:description" content="Self-taught developer. African tech founder. Builder of three live platforms from zero coding experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black: #07030F; --deep: #0F071A; --ui: #1A0F2E; --ui2: #2D1B4D;
+      --gold: #FFD700; --gold2: #FFC200; --purple: #6D28D9;
+      --light: #A78BFA; --text: #EDE8F5; --muted: #7B6F8C; --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px 60px; display: flex; justify-content: space-between; align-items: center;
+      background: rgba(7,3,15,0.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,215,0,0.08);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: var(--gold); text-decoration: none; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: #000 !important; padding: 10px 24px; border-radius: 8px; font-weight: 800 !important; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 140px 60px 80px; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(109,40,217,0.15) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 10% 80%, rgba(255,215,0,0.05) 0%, transparent 60%); }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.2); padding: 8px 16px; border-radius: 100px; font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 28px; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)} }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px,5vw,64px); font-weight: 900; line-height: 1.1; margin-bottom: 24px; color: var(--white); }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: 17px; line-height: 1.8; color: var(--muted); margin-bottom: 40px; max-width: 480px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: #000; padding: 16px 32px; border-radius: 10px; font-weight: 800; font-size: 14px; text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,215,0,0.3); }
+    .btn-secondary { background: transparent; color: var(--text); padding: 16px 32px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid rgba(255,255,255,0.12); transition: all 0.2s; }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-photo { width: 100%; aspect-ratio: 3/4; border-radius: 24px; overflow: hidden; background: var(--ui); border: 1px solid rgba(255,215,0,0.12); position: relative; }
+    .hero-photo::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--gold)); z-index: 1; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .hero-stats { display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap; }
+    .hero-stat-number { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .hero-stat-label { color: var(--muted); font-size: 12px; font-weight: 600; margin-top: 4px; }
+
+    /* SECTIONS */
+    .section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+    .section-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px,4vw,52px); font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 20px; }
+    .section-sub { color: var(--muted); font-size: 16px; line-height: 1.8; max-width: 560px; }
+
+    /* STORY */
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 60px; }
+    .story-text p { color: var(--muted); font-size: 16px; line-height: 1.9; margin-bottom: 20px; }
+    .story-text p strong { color: var(--text); }
+    .story-quote { background: var(--ui); border-left: 3px solid var(--gold); padding: 28px 32px; border-radius: 0 16px 16px 0; margin-top: 32px; }
+    .story-quote p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; color: var(--text); line-height: 1.6; margin: 0; }
+    .story-quote cite { display: block; margin-top: 12px; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1px; font-style: normal; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .skill-card { background: var(--ui); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 20px; transition: border-color 0.2s; }
+    .skill-card:hover { border-color: rgba(255,215,0,0.2); }
+    .skill-icon { font-size: 24px; margin-bottom: 10px; }
+    .skill-name { color: var(--white); font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+    .skill-desc { color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    /* PROJECTS */
+    .projects-bg { background: var(--deep); padding: 100px 0; }
+    .projects-inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 60px; }
+    .project-card { background: var(--ui); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 36px 28px; position: relative; overflow: hidden; transition: all 0.3s; text-decoration: none; display: block; }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(255,215,0,0.15); }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--purple), var(--gold)); }
+    .project-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 100px; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+    .badge-live { background: rgba(34,197,94,0.15); color: #22C55E; border: 1px solid rgba(34,197,94,0.3); }
+    .badge-soon { background: rgba(167,139,250,0.15); color: var(--light); border: 1px solid rgba(167,139,250,0.3); }
+    .badge-live::before { content: ''; width: 5px; height: 5px; background: #22C55E; border-radius: 50%; animation: pulse 2s infinite; }
+    .project-name { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--white); margin-bottom: 6px; }
+    .project-tagline { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+    .project-desc { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 24px; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tech-tag { background: rgba(255,255,255,0.05); color: var(--muted); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.06); }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 13px; font-weight: 700; text-decoration: none; }
+
+    /* BLOG */
+    .blog-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; margin-top: 60px; }
+    .blog-card { background: var(--ui); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 32px; transition: all 0.3s; text-decoration: none; display: block; }
+    .blog-card:hover { border-color: rgba(255,215,0,0.15); transform: translateY(-4px); }
+    .blog-category { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .blog-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--white); line-height: 1.3; margin-bottom: 12px; }
+    .blog-excerpt { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 20px; }
+    .blog-meta { display: flex; align-items: center; justify-content: space-between; }
+    .blog-date { color: var(--muted); font-size: 12px; }
+    .blog-read { color: var(--gold); font-size: 12px; font-weight: 700; }
+
+    /* COMPANY */
+    .company-bg { background: var(--ui); border-top: 1px solid rgba(255,215,0,0.08); border-bottom: 1px solid rgba(255,215,0,0.08); padding: 100px 60px; }
+    .company-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .company-logo { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; color: var(--gold); margin-bottom: 20px; }
+    .company-logo span { color: var(--light); font-style: italic; }
+    .company-desc { color: var(--muted); font-size: 16px; line-height: 1.9; margin-bottom: 32px; }
+    .company-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .company-stat { background: var(--deep); border: 1px solid rgba(255,215,0,0.08); border-radius: 16px; padding: 24px; text-align: center; }
+    .company-stat-number { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--gold); }
+    .company-stat-label { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
+    .company-visual { background: var(--deep); border: 1px solid rgba(255,215,0,0.1); border-radius: 24px; padding: 40px; }
+    .company-product-row { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .company-product-row:last-child { border-bottom: none; }
+    .company-product-name { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900; color: var(--gold); min-width: 100px; }
+    .company-product-desc { color: var(--muted); font-size: 13px; flex: 1; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+    .contact-detail { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .contact-detail:last-child { border-bottom: none; }
+    .contact-icon { width: 44px; height: 44px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .contact-detail-text label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .contact-detail-text a, .contact-detail-text span { color: var(--text); font-size: 14px; text-decoration: none; font-weight: 500; }
+    .contact-detail-text a:hover { color: var(--gold); }
+    .contact-form { background: var(--ui); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 40px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; background: var(--deep); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 14px 16px; color: var(--text); font-family: inherit; font-size: 14px; outline: none; transition: border-color 0.2s; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; background: var(--gold); color: #000; border: none; padding: 16px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+    .form-submit:hover { background: var(--gold2); transform: translateY(-1px); }
+
+    /* CV DOWNLOAD */
+    .cv-section { background: linear-gradient(135deg, rgba(109,40,217,0.15), rgba(255,215,0,0.05)); border: 1px solid rgba(255,215,0,0.15); border-radius: 24px; padding: 48px; text-align: center; margin-top: 60px; }
+    .cv-section h3 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--white); margin-bottom: 16px; }
+    .cv-section p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 1px solid rgba(255,215,0,0.08); padding: 60px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .footer-left p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .social-links { display: flex; gap: 12px; }
+    .social-link { width: 36px; height: 36px; background: var(--ui); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; font-size: 14px; transition: all 0.2s; }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    @media(max-width:900px){
+      nav{padding:16px 24px}.nav-links{display:none}
+      .hero{padding:120px 24px 60px}.hero-grid{grid-template-columns:1fr;gap:40px}
+      .section{padding:60px 24px}.story-grid{grid-template-columns:1fr;gap:40px}
+      .projects-grid{grid-template-columns:1fr}.projects-inner{padding:0 24px}
+      .blog-grid{grid-template-columns:1fr}.company-bg{padding:60px 24px}
+      .company-inner{grid-template-columns:1fr;gap:40px}.contact-grid{grid-template-columns:1fr;gap:40px}
+      .footer-inner{flex-direction:column;text-align:center}.skills-grid{grid-template-columns:1fr}
+      .projects-bg{padding:60px 0}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Rita Chioma</a>
+  <ul class="nav-links">
+    <li><a href="#story">My Story</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#company">Company</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">Lagos, Nigeria · Self-Taught Developer</div>
+      <h1>I Build Things<br>That <em>Should Exist.</em></h1>
+      <p class="hero-sub">Self-taught developer and founder of MegaWritha Limited. I went from zero coding experience to three live platforms in 18 months because a publisher told me African mythology was not marketable. So I built the platform myself.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">See My Work →</a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-number">3</div>
+          <div class="hero-stat-label">Live Products</div>
+        </div>
+        <div>
+          <div class="hero-stat-number">18</div>
+          <div class="hero-stat-label">Months to Build</div>
+        </div>
+        <div>
+          <div class="hero-stat-number">$0</div>
+          <div class="hero-stat-label">External Funding</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="founder.jpeg" alt="Rita Chioma Iheadiri" />
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div id="story">
+  <div class="section">
+    <span class="section-tag">My Story</span>
+    <h2 class="section-title">From Rejection Letter<br>to Three Live Apps</h2>
+    <div class="story-grid">
+      <div class="story-text">
+        <p>In 2023 a publisher rejected my book about African superheroes built on real Yoruba and Igbo mythology. Their reason was simple — <strong>African mythology is not marketable.</strong></p>
+        <p>I did not accept that. I decided to build the platform myself. There was one problem — I had never written a single line of code in my life.</p>
+        <p>So I opened YouTube. Then Stack Overflow. Then I learned what a variable was. Then a function. Then a component. Then Firebase. Then authentication. Then deployment. One concept at a time, every day, while building real products that real people could use.</p>
+        <p>Eighteen months later I am the founder of MegaWritha Limited with three live platforms, real users and a company website. <strong>Zero funding. Zero co-founder. Zero coding background.</strong></p>
+        <div class="story-quote">
+          <p>"I could not publish my book. So I built the place where it could be published."</p>
+          <cite>— Rita Chioma Iheadiri</cite>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">⚛️</div>
+          <div class="skill-name">React Native</div>
+          <div class="skill-desc">Cross platform mobile and web apps. Used across all three products.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🔥</div>
+          <div class="skill-name">Firebase</div>
+          <div class="skill-desc">Authentication, Firestore database, security rules and real time data.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📘</div>
+          <div class="skill-name">TypeScript</div>
+          <div class="skill-desc">Type safe code across all three applications frontend and backend.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🚀</div>
+          <div class="skill-name">Vercel</div>
+          <div class="skill-desc">Deployment, hosting and continuous integration for all three apps.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">AI Integration</div>
+          <div class="skill-desc">Claude and Gemini API integration for Whelm AI workforce platform.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">Product Design</div>
+          <div class="skill-desc">UI design, user experience and product thinking across all platforms.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🐙</div>
+          <div class="skill-name">Git & GitHub</div>
+          <div class="skill-desc">Version control, repositories and deployment pipelines.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-name">Python</div>
+          <div class="skill-desc">Learning for AI development and model fine tuning.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="projects-bg" id="projects">
+  <div class="projects-inner">
+    <span class="section-tag">My Projects</span>
+    <h2 class="section-title">Three Platforms.<br>Built From Scratch.</h2>
+    <p class="section-sub">Every line of code written by me. Every design decision made by me. Every deployment handled by me.</p>
+    <div class="projects-grid">
+
+      <a href="https://writha-book-app.vercel.app" target="_blank" class="project-card">
+        <div class="project-badge badge-live">● Live</div>
+        <div class="project-name">Writha</div>
+        <div class="project-tagline">African Literature Platform</div>
+        <p class="project-desc">A platform for African readers and writers to publish books, debate literature, collaborate on stories and preserve African culture permanently.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React Native</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Firebase</span>
+          <span class="tech-tag">Expo</span>
+          <span class="tech-tag">Vercel</span>
+        </div>
+        <span class="project-link">Visit Writha →</span>
+      </a>
+
+      <a href="https://wriva-africa.vercel.app" target="_blank" class="project-card">
+        <div class="project-badge badge-live">● Live</div>
+        <div class="project-name">Wriva</div>
+        <div class="project-tagline">Legal Services Platform</div>
+        <p class="project-desc">Digital contract creation, lawyer marketplace and legal document generation for everyday Africans who need legal protection without legal complexity.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React Native</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Firebase</span>
+          <span class="tech-tag">Expo</span>
+          <span class="tech-tag">Vercel</span>
+        </div>
+        <span class="project-link">Visit Wriva →</span>
+      </a>
+
+      <div class="project-card">
+        <div class="project-badge badge-soon">In Development</div>
+        <div class="project-name">Whelm</div>
+        <div class="project-tagline">AI Workforce Platform</div>
+        <p class="project-desc">Hire an AI workforce the same way you hire real staff. Each AI worker has a name, a role and a personality — they create real deliverable work submitted to your approval inbox.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React Native</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Firebase</span>
+          <span class="tech-tag">Gemini AI</span>
+          <span class="tech-tag">Vercel</span>
+        </div>
+        <span class="project-link" style="color:var(--light)">Coming Soon →</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BLOG -->
+<div id="blog">
+  <div class="section">
+    <span class="section-tag">Blog</span>
+    <h2 class="section-title">Things I Have<br>Been Writing.</h2>
+    <p class="section-sub">On African literature, building in public, self taught development and the founders journey.</p>
+    <div class="blog-grid">
+      <a href="https://writha-book-app.vercel.app" target="_blank" class="blog-card">
+        <div class="blog-category">African Literary History</div>
+        <div class="blog-title">Flora Nwapa: The First Voice They Forgot</div>
+        <p class="blog-excerpt">How the woman who opened the door for every African female writer became the name nobody mentions. She published in 1966. Most people under 35 cannot name a single book she wrote.</p>
+        <div class="blog-meta">
+          <span class="blog-date">Published on Writha</span>
+          <span class="blog-read">Read →</span>
+        </div>
+      </a>
+      <a href="https://writha-book-app.vercel.app" target="_blank" class="blog-card">
+        <div class="blog-category">Building in Public</div>
+        <div class="blog-title">What 18 Months of Self Taught Development Actually Looks Like</div>
+        <p class="blog-excerpt">Nobody tells you that learning to code alone means crying at 2am over a bug that turns out to be a missing semicolon. Here is what the journey actually looked like.</p>
+        <div class="blog-meta">
+          <span class="blog-date">Coming Soon</span>
+          <span class="blog-read">Read →</span>
+        </div>
+      </a>
+      <a href="https://writha-book-app.vercel.app" target="_blank" class="blog-card">
+        <div class="blog-category">African Tech</div>
+        <div class="blog-title">Why African Technology Needs to Be Built by Africans</div>
+        <p class="blog-excerpt">Every major AI was trained mostly on western internet content. African languages and cultural context is massively underrepresented. Here is why that needs to change and how.</p>
+        <div class="blog-meta">
+          <span class="blog-date">Coming Soon</span>
+          <span class="blog-read">Read →</span>
+        </div>
+      </a>
+      <a href="https://writha-book-app.vercel.app" target="_blank" class="blog-card">
+        <div class="blog-category">Founder Life</div>
+        <div class="blog-title">Building Three Apps Alone With No Money and No Team</div>
+        <p class="blog-excerpt">The honest version. Not the highlight reel. The days where nothing worked, the bugs that made no sense and the moments that made it worth it.</p>
+        <div class="blog-meta">
+          <span class="blog-date">Coming Soon</span>
+          <span class="blog-read">Read →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- COMPANY -->
+<div class="company-bg" id="company">
+  <div class="company-inner">
+    <div>
+      <span class="section-tag">My Company</span>
+      <div class="company-logo">Mega<span>Writha</span></div>
+      <p class="company-desc">MegaWritha Limited is a Lagos based technology company building platforms for African readers, writers, creators and entrepreneurs. Founded in 2024. Zero external funding. Three live products.</p>
+      <a href="https://megawritha.vercel.app" target="_blank" class="btn-primary">Visit MegaWritha →</a>
+      <div class="company-stats" style="margin-top:32px;">
+        <div class="company-stat">
+          <div class="company-stat-number">3</div>
+          <div class="company-stat-label">Live Products</div>
+        </div>
+        <div class="company-stat">
+          <div class="company-stat-number">$0</div>
+          <div class="company-stat-label">External Funding</div>
+        </div>
+        <div class="company-stat">
+          <div class="company-stat-number">2024</div>
+          <div class="company-stat-label">Founded</div>
+        </div>
+        <div class="company-stat">
+          <div class="company-stat-number">1</div>
+          <div class="company-stat-label">Founder</div>
+        </div>
+      </div>
+    </div>
+    <div class="company-visual">
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:800;color:var(--white);margin-bottom:24px;letter-spacing:1px;">Our Products</div>
+      <div class="company-product-row">
+        <div class="company-product-name">Writha</div>
+        <div class="company-product-desc">African literature platform — Live</div>
+        <div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0;"></div>
+      </div>
+      <div class="company-product-row">
+        <div class="company-product-name">Wriva</div>
+        <div class="company-product-desc">Legal services platform — Live</div>
+        <div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0;"></div>
+      </div>
+      <div class="company-product-row">
+        <div class="company-product-name">Whelm</div>
+        <div class="company-product-desc">AI workforce platform — In Development</div>
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--light);flex-shrink:0;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="section">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Let's Work<br>Together.</h2>
+    <p class="section-sub">Open to freelance projects, collaborations, speaking opportunities and investment conversations.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-detail-text">
+            <label>Email</label>
+            <a href="mailto:writha01@gmail.com">writha01@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail-text">
+            <label>Phone</label>
+            <a href="tel:+2347079113137">+234 707 911 3137</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail-text">
+            <label>Location</label>
+            <span>Lagos, Nigeria</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">𝕏</div>
+          <div class="contact-detail-text">
+            <label>Twitter</label>
+            <a href="https://twitter.com/RitaChioma_I" target="_blank">@RitaChioma_I</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">💼</div>
+          <div class="contact-detail-text">
+            <label>Available For</label>
+            <span>Freelance · Collabs · Investment</span>
+          </div>
+        </div>
+        <div class="cv-section" style="margin-top:32px;padding:32px;text-align:left;">
+          <h3 style="font-size:22px;margin-bottom:12px;">Download My CV</h3>
+          <p style="margin-bottom:20px;font-size:14px;">Self-taught developer. Three live apps. Founder of MegaWritha Limited. Available for hire.</p>
+          <a href="cv.pdf" download class="btn-primary" style="display:inline-flex;">Download CV →</a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-family:'Playfair Display',serif;font-size:24px;color:var(--white);margin-bottom:8px;">Send a Message</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:28px;">For freelance work, collaborations or just to say hello.</p>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Full name" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>I want to</label>
+            <select>
+              <option>Hire you for freelance work</option>
+              <option>Collaborate on a project</option>
+              <option>Discuss investment</option>
+              <option>Just say hello</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell me what you have in mind..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">SEND MESSAGE</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <a href="#" class="nav-logo">Rita Chioma</a>
+      <p>Self-taught developer. African tech founder. Lagos, Nigeria.</p>
+    </div>
+    <div class="social-links">
+      <a href="https://twitter.com/RitaChioma_I" target="_blank" class="social-link">𝕏</a>
+      <a href="https://github.com/MegaWritha" target="_blank" class="social-link">⌥</a>
+      <a href="mailto:writha01@gmail.com" class="social-link">✉</a>
+      <a href="https://megawritha.vercel.app" target="_blank" class="social-link">🌍</a>
+    </div>
+    <div class="footer-links">
+      <a href="#story">Story</a>
+      <a href="#projects">Projects</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'SENT ✓';
+    btn.style.background = '#22C55E';
+    setTimeout(() => { btn.textContent = 'SEND MESSAGE'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.project-card,.blog-card,.skill-card,.company-stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
